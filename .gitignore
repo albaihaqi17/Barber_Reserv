@@ -12,6 +12,17 @@ dist
 dist-ssr
 *.local
 
+# Environment / secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Runtime data store (berisi hash kredensial admin)
+server/data/*.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

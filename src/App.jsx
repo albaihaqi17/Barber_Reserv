@@ -1,34 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css"
+import { Route, Routes } from "react-router-dom"
+import HomePage from "./pages/HomePage"
+import MemberLoginPage from "./pages/MemberLoginPage"
+import MemberRegisterPage from "./pages/MemberRegisterPage"
+import AdminLoginPage from "./pages/admin/AdminLoginPage"
+import AdminDashboard from "./pages/admin/AdminDashboard"
+import BarberManagementPage from "./pages/admin/BarberManagementPage"
+import MemberManagementPage from "./pages/admin/MemberManagementPage"
+import ReservationManagementPage from "./pages/admin/ReservationManagementPage"
+import ReservationFlowPage from "./pages/ReservationFlowPage"
+import MemberDashboardPage from "./pages/MemberDashboardPage"
+import MembershipInfoPage from "./pages/MembershipInfoPage"
+import MembershipPaymentPage from "./pages/MembershipPaymentPage"
+import ReservationHistoryPage from "./pages/ReservationHistoryPage"
+import MemberPaymentPage from "./pages/MemberPaymentPage"
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div className='text-4xl font-bold text-blue-600'>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1 className='text-4xl text-blue-500'>Vite cool+ React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <Routes>
+      <Route element={<HomePage />} path="/" />
+      <Route element={<MemberLoginPage />} path="/member" />
+      <Route element={<MemberRegisterPage />} path="/member/register" />
+      <Route element={<MemberDashboardPage />} path="/member/dashboard" />
+      <Route element={<MembershipInfoPage />} path="/membership" />
+      <Route element={<MembershipPaymentPage />} path="/membership/payment" />
+      <Route element={<MemberPaymentPage />} path="/member/payment/:bookingId" />
+      <Route element={<ReservationHistoryPage />} path="/reservations" />
+      <Route element={<ReservationFlowPage />} path="/reserve" />
+      <Route element={<AdminLoginPage />} path="/admin" />
+      <Route element={<AdminDashboard />} path="/admin/dashboard" />
+      <Route element={<ReservationManagementPage />} path="/admin/reservations" />
+      <Route element={<BarberManagementPage />} path="/admin/barbers" />
+      <Route element={<MemberManagementPage />} path="/admin/members" />
+    </Routes>
   )
 }
 
